@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -14,8 +14,8 @@ Panel {
   ipcTarget: "discord"
   manageIpc: false
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -72,7 +72,7 @@ Panel {
   readonly property real peakScale: 1.6
 
   readonly property color barIconColor: discord.attention
-    ? (bar ? bar.urgent : Color.urgent)
+    ? (bar ? bar.urgent : Commons.Color.urgent)
     : (discord.running ? barForeground : Qt.darker(barForeground, 1.6))
 
   property bool cursorActive: false
@@ -245,7 +245,7 @@ Panel {
           width: Style.space(6)
           height: width
           radius: width / 2
-          color: root.bar ? root.bar.background : Color.background
+          color: root.bar ? root.bar.background : Commons.Color.background
           anchors.right: barIcon.right
           anchors.bottom: barIcon.bottom
           anchors.rightMargin: -Style.space(2)
@@ -675,7 +675,7 @@ Panel {
         // Discord draws a waveform here; this is the same thing, measured.
         Rectangle {
           Layout.fillWidth: true
-          height: Style.space(3)
+          Layout.preferredHeight: Style.space(3)
           radius: Style.cornerRadius > 0 ? height / 2 : 0
           color: Util.alpha(root.foreground, 0.15)
 
@@ -783,7 +783,7 @@ Panel {
 
         Rectangle {
           Layout.fillWidth: true
-          height: Style.space(3)
+          Layout.preferredHeight: Style.space(3)
           radius: Style.cornerRadius > 0 ? height / 2 : 0
           color: Util.alpha(root.foreground, 0.15)
 
