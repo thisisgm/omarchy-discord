@@ -1,13 +1,14 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 
 // Vector geometry, so the mark takes the theme foreground at any bar size.
 Item {
   id: root
 
   property real iconSize: Style.font.icon
-  property color color: Color.foreground
+  property color color: Commons.Color.foreground
 
   // Measured ink bounds, not the viewBox: that is what matches neighbour weight.
   readonly property real boxWidth: 24.0
